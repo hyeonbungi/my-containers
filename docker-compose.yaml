@@ -1,0 +1,21 @@
+services:
+  hyeonbungi-postgresql:
+    image: postgres:17
+
+    container_name: hyeonbungi-postgresql
+
+    restart: always
+
+    ports:
+      - "15432:5432"
+
+    environment:
+      POSTGRES_USER: hyeonbungi
+      POSTGRES_PASSWORD: hyeonbungi
+      POSTGRES_DB: default_db
+
+    volumes:
+      - hyeonbungi-postgresql-volume:/var/lib/postgresql/data
+
+volumes:
+  hyeonbungi-postgresql-volume:
